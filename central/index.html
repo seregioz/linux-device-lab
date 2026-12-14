@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Linux Device Lab</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <span class="mark">L<span>↗</span></span>
+        <div>
+          <strong>Linux Device Lab</strong
+          ><small>Diagnóstico e manutenção • protótipo</small>
+        </div>
+      </div>
+      <button id="logout" class="quiet" hidden>Sair</button>
+    </header>
+    <main>
+      <section id="login" class="login panel" hidden>
+        <span class="eyebrow">ACESSO À BANCADA</span>
+        <h1>Vamos conferir o equipamento.</h1>
+        <p>Entre para acompanhar o diagnóstico e testar ações autorizadas.</p>
+        <form id="login-form">
+          <label
+            >Usuário<input
+              id="username"
+              autocomplete="username"
+              required /></label
+          ><label
+            >Senha<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required /></label
+          ><button type="submit">Entrar no laboratório</button>
+          <p id="login-error" role="alert"></p>
+        </form>
+      </section>
+      <div id="dashboard" hidden>
+        <div class="heading">
+          <div>
+            <span class="eyebrow">BANCADA DE TESTES</span>
+            <h1>Visão geral</h1>
+            <p>Um equipamento. Diagnósticos reais. Ações verificadas.</p>
+          </div>
+          <button id="refresh" class="secondary">Consultar equipamento</button>
+        </div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <section class="device panel">
+          <div>
+            <span class="eyebrow">EQUIPAMENTO LINUX</span>
+            <h2 id="hostname">Carregando diagnóstico…</h2>
+            <p id="device-address">Equipamento de laboratório</p>
+          </div>
+          <div class="device-status">
+            <span id="connection" class="badge">Consultando</span
+            ><small id="collected">Aguardando primeira coleta</small>
+          </div>
+        </section>
+        <section class="metrics" aria-label="Indicadores do equipamento">
+          <article class="panel metric">
+            <span class="metric-symbol">◫</span>
+            <h2>Memória em uso</h2>
+            <strong id="memory">—</strong
+            ><small id="memory-detail">Aguardando diagnóstico</small
+            ><progress id="memory-bar" max="100" value="0"></progress>
+          </article>
+          <article class="panel metric">
+            <span class="metric-symbol">▤</span>
+            <h2>Disco em uso</h2>
+            <strong id="disk">—</strong
+            ><small id="disk-detail">Aguardando diagnóstico</small
+            ><progress id="disk-bar" max="100" value="0"></progress>
+          </article>
+          <article class="panel metric">
+            <span class="metric-symbol">↗</span>
+            <h2>Carga média · 1 min</h2>
+            <strong id="cpu">—</strong
+            ><small id="cpu-detail">Média de carga, não porcentagem</small>
+          </article>
+          <article class="panel metric">
+            <span class="metric-symbol">◷</span>
+            <h2>Tempo ligado</h2>
+            <strong id="uptime">—</strong
+            ><small id="kernel">Aguardando diagnóstico</small>
+          </article>
+        </section>
+        <section class="maintenance panel">
+          <div>
+            <span class="eyebrow">MANUTENÇÃO CONTROLADA</span>
+            <h2>Serviço de demonstração</h2>
+            <p>
+              Um processo de teste separado dos aplicativos existentes. O
+              reinício só é confirmado após verificar o estado e a mudança do
+              processo.
+            </p>
+            <code>linux-device-lab-demo.service</code>
+          </div>
+          <div class="actions">
+            <button id="status" class="secondary">Verificar serviço</button
+            ><button id="restart">Reiniciar demonstração</button>
+          </div>
+          <div
+            id="action-result"
+            class="action-result"
+            role="status"
+            hidden
+          ></div>
+        </section>
+        <section class="history">
+          <div class="section-title">
+            <div>
+              <h2>Histórico de ações</h2>
+              <p>Últimas 20 execuções registradas no equipamento.</p>
+            </div>
+            <span class="badge neutral">Auditoria local</span>
+          </div>
+          <div class="table-wrap panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data e hora</th>
+                  <th>Ação / operador</th>
+                  <th>Resultado</th>
+                  <th>Processo</th>
+                  <th>Duração</th>
+                </tr>
+              </thead>
+              <tbody id="history">
+                <tr>
+                  <td colspan="5">Aguardando diagnóstico.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p class="footnote">
+          Coleta local a cada 30 s. Consulta da central a cada 30 s com esta aba
+          visível. Dados anteriores são preservados quando a comunicação falha.
+        </p>
+      </div>
+    </main>
+    <footer>
+      Linux Device Lab · Ambiente de desenvolvimento · Acesso local
+    </footer>
+    <dialog id="confirm">
+      <form method="dialog">
+        <span class="eyebrow">AÇÃO NO EQUIPAMENTO</span>
+        <h2>Reiniciar o serviço de demonstração?</h2>
+        <p>
+          Apenas o processo de teste será reiniciado. O painel verificará se ele
+          voltou e registrará o resultado.
+        </p>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary">Cancelar</button
+          ><button value="confirm">Confirmar reinício</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

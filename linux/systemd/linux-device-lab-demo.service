@@ -1,0 +1,18 @@
+[Unit]
+Description=Linux Device Lab - harmless demo service
+After=network.target
+
+[Service]
+Type=simple
+User=brt
+Group=brt
+ExecStart=/usr/bin/python3 /opt/linux-device-lab/linux/demo.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Linux Device Lab - isolated diagnostics
+After=network.target
+[Service]
+Type=simple
+User=brt
+Group=brt
+WorkingDirectory=/opt/linux-device-lab
+ExecStart=/opt/linux-device-lab/runtime/current/node/bin/node /opt/linux-device-lab/runtime/current/nodered/node_modules/node-red/red.js --settings /opt/linux-device-lab/node-red/settings.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/linux-device-lab/state
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+Linux Device Lab
+Copyright 2026 Linux Device Lab contributors
+
+Licensed under the Apache License, Version 2.0.
+
+This project is an independent implementation. It does not include
+corporate application code, datasets, branding, or credentials.
+
+Node.js, Node-RED, Paramiko and their dependencies are separate projects.
+Their own licenses and notices apply to their respective components.
+The source bundle does not contain their runtime binaries.

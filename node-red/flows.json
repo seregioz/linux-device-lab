@@ -1,0 +1,29 @@
+[
+  {
+    "id": "lab",
+    "type": "tab",
+    "label": "Linux Device Lab - diagnostics"
+  },
+  {
+    "id": "lab-timer",
+    "type": "inject",
+    "z": "lab",
+    "name": "Read-only diagnostics / 30s",
+    "repeat": "30",
+    "once": true,
+    "onceDelay": 2,
+    "props": [],
+    "wires": [["lab-diagnostics"]]
+  },
+  {
+    "id": "lab-diagnostics",
+    "type": "exec",
+    "z": "lab",
+    "name": "Collect diagnostics",
+    "command": "/usr/bin/python3 /opt/linux-device-lab/linux/diagnostics.py --output /opt/linux-device-lab/state/latest.json",
+    "addpay": false,
+    "useSpawn": "false",
+    "timer": "10",
+    "wires": [[], [], []]
+  }
+]
