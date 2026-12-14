@@ -8,7 +8,7 @@
 - Candidate: `0.1.0-rc.1`.
 - Description: `Local Linux diagnostics and verified maintenance actions with Node-RED and SSH.`
 
-The GitHub account connection was checked during preparation. That connection is separate from local Git's credential manager. No GitHub repository, remote commit, issue or release was created during this preparation.
+Source is now published at [seregioz/linux-device-lab](https://github.com/seregioz/linux-device-lab). The connected GitHub account was verified and used to upload the source. The [initial hosted checks](https://github.com/seregioz/linux-device-lab/actions/runs/49355043603) passed on Ubuntu and Windows. Private Vulnerability Reporting is enabled. No separate GitHub Release has been created yet.
 
 ## Before sending source
 
@@ -18,9 +18,9 @@ The GitHub account connection was checked during preparation. That connection is
 4. Scan the exact staged source for credentials and private data.
 5. Confirm the repository visibility and first publication.
 
-## Publishing an empty repository
+## Publishing future updates
 
-Create an empty repository under the proposed account, without initializing another README or license. The prepared local branch is `main`.
+The public branch is `main`. Review and validate each update before sending it.
 
 ```sh
 git remote -v
@@ -29,11 +29,11 @@ git push -u origin main
 
 The remote is prepared as `https://github.com/seregioz/linux-device-lab.git`. Pushing requires an authenticated Git client; the connected GitHub application does not automatically provide a local CLI token.
 
-After the first push, inspect the GitHub Actions results. This workflow has been prepared and its equivalent checks run locally, but a GitHub-hosted run cannot be verified before publication.
+After each push, inspect the GitHub Actions results. Do not treat a prior green run as verification of a changed commit.
 
 ## Repository setup after publication
 
-- Enable Private Vulnerability Reporting and finalize the private reporting channel in SECURITY.md.
+- Keep Private Vulnerability Reporting enabled and maintain the channel in SECURITY.md.
 - Add repository description/topics and retain clear laboratory/experimental scope.
 - Track upstream package-management advisories in an issue without describing the candidate as production-hardened.
 - Invite a second person to install using only the public documentation.

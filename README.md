@@ -1,5 +1,7 @@
 # Linux Device Lab
 
+[![Checks](https://github.com/seregioz/linux-device-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/seregioz/linux-device-lab/actions/workflows/ci.yml)
+
 **Diagnose a Linux device, perform a controlled maintenance action, and verify the outcome.**
 
 Linux Device Lab is an early open-source project for teams maintaining Linux mini PCs, kiosks and other distributed devices. It combines a small Node-RED collection flow, Linux scripts and a local web console.

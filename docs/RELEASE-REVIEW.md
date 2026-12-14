@@ -27,10 +27,9 @@ The final npm audit retains 23 affected-package entries, including 2 high and 21
 
 Publish this as an **experimental release candidate**, not a stable production fleet-management product. See DEPENDENCIES.md and SECURITY.md.
 
-## Not yet performed
+## Publication record
 
-- Creating a repository on GitHub or pushing commits.
-- Running the prepared workflow on GitHub-hosted runners.
-- Publishing a release or claiming adoption by external users.
-
-The next operation is publication, after reviewing the candidate and its stated limitations.
+- Source published at [seregioz/linux-device-lab](https://github.com/seregioz/linux-device-lab) on 2026-12-14.
+- [GitHub-hosted checks](https://github.com/seregioz/linux-device-lab/actions/runs/49355043603) passed on Ubuntu and Windows.
+- Private Vulnerability Reporting was enabled for confidential reports.
+- No separate GitHub Release or external-user adoption is claimed by this publication record.

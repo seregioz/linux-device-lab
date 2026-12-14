@@ -27,4 +27,4 @@ Known upstream dependency advisories are tracked in [the dependency review](docs
 
 ## Reporting
 
-Do not include secrets or exploitation details in public issues. When a GitHub repository is created, maintainers should enable GitHub Private Vulnerability Reporting before publication. Until a private reporting channel exists, do not publish sensitive reports here. The public repository URL and maintainer contact will be finalized at publication.
+Private Vulnerability Reporting is enabled. Use [the private reporting channel](https://github.com/seregioz/linux-device-lab/security/advisories/new) to report a potential vulnerability to the repository maintainer. Do not include secrets or exploitation details in public issues.

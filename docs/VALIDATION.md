@@ -36,5 +36,5 @@ The documentation screenshot uses fictional example device information and reser
 - No support claim for ARM, non-systemd Linux, multiple users or multiple devices.
 - No physical audio/video validation in this release candidate.
 - No internet-facing deployment or role-based permissions.
-- CI workflow is prepared but has not run on GitHub before the repository exists.
+- GitHub Actions passed on both Ubuntu and Windows after publication: [initial hosted run](https://github.com/seregioz/linux-device-lab/actions/runs/49355043603). Windows skips the six Linux-specific action tests.
 - Upstream Node.js package-management dependency advisories remain: see [DEPENDENCIES.md](DEPENDENCIES.md). The candidate is not a production-hardening claim.
